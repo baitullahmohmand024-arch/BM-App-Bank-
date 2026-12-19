@@ -41,6 +41,7 @@ export interface AppRecord {
   latestSizeBytes: number;
   latestSha256: string;
   latestApkId: string;
+  latestDownloadUrl?: string;
   latestReleaseNotes: string;
   totalDownloads: number;
   createdBy: string;
@@ -59,6 +60,7 @@ export interface AppVersionRecord {
   minAndroidVersion: string;
   releaseNotes: string;
   apkId: string;
+  downloadUrl?: string;
   originalFileName: string;
   downloadFileName: string;
   sizeBytes: number;

@@ -141,6 +141,7 @@ export async function createAppRecord(input: UpsertAppInput): Promise<void> {
       latestSizeBytes: 0,
       latestSha256: '',
       latestApkId: '',
+      latestDownloadUrl: '',
       latestReleaseNotes: '',
       totalDownloads: 0,
       createdBy: uid,
@@ -200,6 +201,7 @@ export interface CreateVersionInput {
   minAndroidVersion: string;
   releaseNotes: string;
   apkId: string;
+  downloadUrl?: string;
   originalFileName: string;
   sizeBytes: number;
   sha256: string;
@@ -238,6 +240,7 @@ export async function createVersionRecord(input: CreateVersionInput): Promise<st
       minAndroidVersion: input.minAndroidVersion,
       releaseNotes: input.releaseNotes,
       apkId: input.apkId,
+      downloadUrl: input.downloadUrl || '',
       originalFileName: input.originalFileName.slice(0, 180),
       downloadFileName: downloadFileName.slice(0, 180),
       sizeBytes: input.sizeBytes,
@@ -259,6 +262,7 @@ export async function createVersionRecord(input: CreateVersionInput): Promise<st
         latestSizeBytes: input.sizeBytes,
         latestSha256: input.sha256,
         latestApkId: input.apkId,
+        latestDownloadUrl: input.downloadUrl || '',
         latestReleaseNotes: input.releaseNotes,
         minAndroidVersion: input.minAndroidVersion,
         latestReleasedAt: serverTimestamp(),
@@ -321,6 +325,7 @@ export async function publishExistingVersion(
       latestSizeBytes: version.sizeBytes,
       latestSha256: version.sha256,
       latestApkId: version.apkId,
+      latestDownloadUrl: version.downloadUrl || '',
       latestReleaseNotes: version.releaseNotes,
       minAndroidVersion: version.minAndroidVersion,
       latestReleasedAt: serverTimestamp(),

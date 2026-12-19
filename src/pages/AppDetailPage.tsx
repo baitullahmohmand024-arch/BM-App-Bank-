@@ -25,7 +25,7 @@ import {
   fetchPublicVersionsForApp,
   recordApkDownloadEvent,
 } from '../services/appsService';
-import { getApkDownloadUrl } from '../services/uploadService';
+import { resolveAppDownloadUrl, resolveVersionDownloadUrl } from '../services/uploadService';
 import type { AppRecord, AppVersionRecord, RouteView } from '../types';
 
 interface AppDetailPageProps {
@@ -145,17 +145,26 @@ export function AppDetailPage({ app, loading, onNavigate, onDownloaded }: AppDet
     }
   };
 
-  const triggerDownload = async (apkId: string, versionId: string, versionName: string) => {
-    if (!apkId || downloading) return;
+  const triggerDownload = async (
+    apkId: string,
+    versionId: string,
+    versionName: string,
+    directUrl?: string
+  ) => {
+    if ((!apkId && !directUrl) || downloading) return;
     setDownloading(true);
     const fileName = buildDownloadFileName(app.slug, versionName);
-    const url = getApkDownloadUrl(apkId, fileName);
+    const url = directUrl
+      ? resolveVersionDownloadUrl({ apkId, downloadFileName: fileName, downloadUrl: directUrl }, fileName)
+      : resolveAppDownloadUrl({ latestApkId: apkId, latestDownloadUrl: app.latestDownloadUrl }, fileName);
 
     try {
-      // Trigger direct browser attachment download
       const link = document.createElement('a');
       link.href = url;
       link.download = fileName;
+      if (url.startsWith('http://') || url.startsWith('https://')) {
+        link.rel = 'noopener noreferrer';
+      }
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -215,7 +224,12 @@ export function AppDetailPage({ app, loading, onNavigate, onDownloaded }: AppDet
               <button
                 type="button"
                 onClick={() =>
-                  void triggerDownload(app.latestApkId, app.latestVersionId, app.latestVersionName)
+                  void triggerDownload(
+                    app.latestApkId,
+                    app.latestVersionId,
+                    app.latestVersionName,
+                    app.latestDownloadUrl
+                  )
                 }
                 disabled={downloading}
                 className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#E9B84C] px-7 py-3.5 text-sm font-extrabold tracking-wide text-[#071426] transition-colors hover:bg-[#D4A236] disabled:opacity-70"
@@ -397,7 +411,9 @@ export function AppDetailPage({ app, loading, onNavigate, onDownloaded }: AppDet
                     </div>
                     <button
                       type="button"
-                      onClick={() => void triggerDownload(ver.apkId, ver.id, ver.versionName)}
+                      onClick={() =>
+                        void triggerDownload(ver.apkId, ver.id, ver.versionName, ver.downloadUrl)
+                      }
                       className="inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-[#152238] transition-colors hover:border-[#2C5AA0] hover:text-[#2C5AA0] dark:border-white/15 dark:text-white dark:hover:border-[#E9B84C] dark:hover:text-[#E9B84C]"
                     >
                       <Download className="h-3.5 w-3.5" />

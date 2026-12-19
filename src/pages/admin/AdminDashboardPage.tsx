@@ -325,7 +325,7 @@ export function AdminDashboardPage({ onExitToStore, onDataChanged }: AdminDashbo
           </p>
         </div>
 
-        <nav className="flex gap-1 overflow-x-auto lg:flex-col">
+        <nav className="flex gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:pb-0">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active =
@@ -339,7 +339,7 @@ export function AdminDashboardPage({ onExitToStore, onDataChanged }: AdminDashbo
                   if (item.id === 'new-app') setSelectedApp(null);
                   setTab(item.id);
                 }}
-                className={`flex cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
+                className={`flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
                   active
                     ? 'bg-[#071426] text-white dark:bg-[#E9B84C] dark:text-[#071426]'
                     : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-[#10213B]'

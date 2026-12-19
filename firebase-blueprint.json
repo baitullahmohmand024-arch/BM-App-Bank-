@@ -108,6 +108,10 @@
           "type": "string",
           "maxLength": 128
         },
+        "latestDownloadUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
         "latestReleaseNotes": {
           "type": "string",
           "maxLength": 3000
@@ -173,6 +177,7 @@
         "minAndroidVersion": { "type": "string", "maxLength": 40 },
         "releaseNotes": { "type": "string", "maxLength": 3000 },
         "apkId": { "type": "string", "maxLength": 128 },
+        "downloadUrl": { "type": "string", "maxLength": 500 },
         "originalFileName": { "type": "string", "maxLength": 180 },
         "downloadFileName": { "type": "string", "maxLength": 180 },
         "sizeBytes": { "type": "integer" },

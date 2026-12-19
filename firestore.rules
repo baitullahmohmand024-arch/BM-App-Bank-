@@ -82,7 +82,8 @@ service cloud.firestore {
         'minAndroidVersion', 'status', 'featured',
         'latestVersionId', 'latestVersionName', 'latestVersionCode',
         'latestSizeBytes', 'latestSha256', 'latestApkId', 'latestReleaseNotes',
-        'totalDownloads', 'createdBy', 'createdAt', 'updatedAt', 'latestReleasedAt'
+        'totalDownloads', 'createdBy', 'createdAt', 'updatedAt', 'latestReleasedAt',
+        'latestDownloadUrl'
       ]) &&
       isValidString(data.slug, 2, 64) && data.slug.matches('^[a-z0-9\\-]+$') &&
       isValidString(data.name, 2, 80) &&
@@ -111,7 +112,8 @@ service cloud.firestore {
       isValidString(data.createdBy, 1, 128) &&
       data.createdAt is timestamp &&
       data.updatedAt is timestamp &&
-      (!('latestReleasedAt' in data) || data.latestReleasedAt is timestamp || data.latestReleasedAt == null);
+      (!('latestReleasedAt' in data) || data.latestReleasedAt is timestamp || data.latestReleasedAt == null) &&
+      (!('latestDownloadUrl' in data) || isValidUrlOrEmpty(data.latestDownloadUrl, 500));
     }
 
     function isValidVersion(data) {
@@ -124,7 +126,7 @@ service cloud.firestore {
         'appId', 'versionName', 'versionCode', 'minAndroidVersion',
         'releaseNotes', 'apkId', 'originalFileName', 'downloadFileName',
         'sizeBytes', 'sha256', 'scanStatus', 'scanFindings',
-        'published', 'isLatest', 'uploadedBy', 'createdAt', 'releasedAt'
+        'published', 'isLatest', 'uploadedBy', 'createdAt', 'releasedAt', 'downloadUrl'
       ]) &&
       isValidId(data.appId) &&
       isValidString(data.versionName, 1, 40) &&
@@ -142,7 +144,8 @@ service cloud.firestore {
       data.isLatest is bool &&
       isValidString(data.uploadedBy, 1, 128) &&
       data.createdAt is timestamp &&
-      (!('releasedAt' in data) || data.releasedAt is timestamp || data.releasedAt == null);
+      (!('releasedAt' in data) || data.releasedAt is timestamp || data.releasedAt == null) &&
+      (!('downloadUrl' in data) || isValidUrlOrEmpty(data.downloadUrl, 500));
     }
 
     function isValidDownloadEvent(data) {
@@ -233,7 +236,7 @@ service cloud.firestore {
             'minAndroidVersion', 'status', 'featured',
             'latestVersionId', 'latestVersionName', 'latestVersionCode',
             'latestSizeBytes', 'latestSha256', 'latestApkId', 'latestReleaseNotes',
-            'latestReleasedAt', 'totalDownloads', 'updatedAt'
+            'latestReleasedAt', 'latestDownloadUrl', 'totalDownloads', 'updatedAt'
           ])
         ) || (
           existing().status == 'published' &&
