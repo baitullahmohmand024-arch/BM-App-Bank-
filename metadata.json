@@ -1,0 +1,6 @@
+{
+  "name": "BM Apps",
+  "description": "An independent Android application distribution platform where users discover and download verified BM applications and administrators manage APKs, versions, security scans, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

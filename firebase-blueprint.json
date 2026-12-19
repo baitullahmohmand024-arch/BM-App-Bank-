@@ -1,0 +1,316 @@
+{
+  "entities": {
+    "Application": {
+      "title": "Application",
+      "description": "An Android application profile distributed on BM Apps.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "packageId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140,
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z][a-zA-Z0-9_]*)+$"
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 220
+        },
+        "fullDescription": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 5000
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Productivity",
+            "Business",
+            "Education",
+            "Technology",
+            "Utilities",
+            "Lifestyle",
+            "Finance",
+            "Communication",
+            "Other"
+          ]
+        },
+        "developerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "developerEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "iconUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "screenshots": {
+          "type": "array",
+          "description": "Up to 8 screenshot URLs."
+        },
+        "features": {
+          "type": "array",
+          "description": "Up to 15 feature bullets."
+        },
+        "permissions": {
+          "type": "array",
+          "description": "Up to 25 Android permissions."
+        },
+        "privacyPolicyUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "minAndroidVersion": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published", "unpublished"]
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "latestVersionId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "latestVersionName": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "latestVersionCode": {
+          "type": "integer"
+        },
+        "latestSizeBytes": {
+          "type": "integer"
+        },
+        "latestSha256": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "latestApkId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "latestReleaseNotes": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "totalDownloads": {
+          "type": "integer"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "latestReleasedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slug",
+        "name",
+        "packageId",
+        "shortDescription",
+        "fullDescription",
+        "category",
+        "developerName",
+        "developerEmail",
+        "iconUrl",
+        "screenshots",
+        "features",
+        "permissions",
+        "privacyPolicyUrl",
+        "minAndroidVersion",
+        "status",
+        "featured",
+        "latestVersionId",
+        "latestVersionName",
+        "latestVersionCode",
+        "latestSizeBytes",
+        "latestSha256",
+        "latestApkId",
+        "latestReleaseNotes",
+        "totalDownloads",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppVersion": {
+      "title": "AppVersion",
+      "description": "A specific APK release version belonging to an Application.",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "maxLength": 128 },
+        "versionName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "versionCode": { "type": "integer" },
+        "minAndroidVersion": { "type": "string", "maxLength": 40 },
+        "releaseNotes": { "type": "string", "maxLength": 3000 },
+        "apkId": { "type": "string", "maxLength": 128 },
+        "originalFileName": { "type": "string", "maxLength": 180 },
+        "downloadFileName": { "type": "string", "maxLength": 180 },
+        "sizeBytes": { "type": "integer" },
+        "sha256": { "type": "string", "maxLength": 64 },
+        "scanStatus": {
+          "type": "string",
+          "enum": ["clean", "quarantined", "pending"]
+        },
+        "scanFindings": {
+          "type": "array",
+          "description": "Up to 20 findings from automated structural/heuristic inspection."
+        },
+        "published": { "type": "boolean" },
+        "isLatest": { "type": "boolean" },
+        "uploadedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "releasedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "appId",
+        "versionName",
+        "versionCode",
+        "minAndroidVersion",
+        "releaseNotes",
+        "apkId",
+        "originalFileName",
+        "downloadFileName",
+        "sizeBytes",
+        "sha256",
+        "scanStatus",
+        "scanFindings",
+        "published",
+        "isLatest",
+        "uploadedBy",
+        "createdAt"
+      ]
+    },
+    "DownloadEvent": {
+      "title": "DownloadEvent",
+      "description": "Anonymized download event logged when a visitor initiates an APK download.",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "maxLength": 128 },
+        "appName": { "type": "string", "maxLength": 80 },
+        "versionId": { "type": "string", "maxLength": 128 },
+        "versionName": { "type": "string", "maxLength": 40 },
+        "dateKey": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appId", "appName", "versionId", "versionName", "dateKey", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Public inquiry or developer contact form submission.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "inquiryType": {
+          "type": "string",
+          "enum": ["general", "support", "security", "developer"]
+        },
+        "message": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["new", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "inquiryType", "message", "status", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative action log.",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "maxLength": 80 },
+        "targetType": { "type": "string", "maxLength": 40 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 300 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "targetType", "targetId", "summary", "actorUid", "actorEmail", "createdAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Public non-sensitive platform configuration.",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string", "maxLength": 60 },
+        "supportEmail": { "type": "string", "maxLength": 160 },
+        "maxApkSizeMb": { "type": "integer" },
+        "quarantineOnWarning": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platformName", "supportEmail", "maxApkSizeMb", "quarantineOnWarning", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator directory entry.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["super_admin", "admin"] },
+        "addedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "addedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/apps/{appId}": {
+      "schema": { "$ref": "#/entities/Application" },
+      "description": "Android applications published or drafted by BM Apps administrators."
+    },
+    "/apps/{appId}/versions/{versionId}": {
+      "schema": { "$ref": "#/entities/AppVersion" },
+      "description": "Immutable version history and APK scan metadata for each application."
+    },
+    "/downloadEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/DownloadEvent" },
+      "description": "Anonymized APK download analytics events."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Support, security, and developer inquiry messages submitted from the Contact page."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable audit trail of administrator actions."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Platform configuration document (settings/platform)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Administrator role allowlist entries."
+    }
+  }
+}
